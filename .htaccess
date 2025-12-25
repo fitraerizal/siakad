@@ -1,0 +1,18 @@
+# Redirect semua request ke public folder
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Skip jika file ada di public folder
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Check jika file ada di public folder
+    RewriteCond %{DOCUMENT_ROOT}/siakad/public/$1 -f
+    RewriteRule ^(.*)$ public/$1 [L]
+    
+    # Redirect semua request lainnya ke public/index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php [QSA,L]
+</IfModule>
+

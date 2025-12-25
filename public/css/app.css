@@ -1,0 +1,529 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+}
+
+/* Sidebar - Desktop */
+.sidebar {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+    position: relative;
+}
+
+/* Mobile Navbar */
+.mobile-navbar {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 12px 0;
+}
+
+.mobile-logo {
+    height: 35px;
+    width: auto;
+    object-fit: contain;
+}
+
+.user-avatar-mobile {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Custom Navbar Toggler untuk Mobile */
+.mobile-navbar-toggler {
+    padding: 0.4rem 0.6rem;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.mobile-navbar-toggler:hover {
+    background: #667eea;
+    border-color: #764ba2;
+}
+
+.mobile-navbar-toggler:hover .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.mobile-navbar-toggler:focus {
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+/* Hamburger Icon Custom */
+.mobile-navbar-toggler .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28102, 126, 234, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    width: 24px;
+    height: 24px;
+}
+
+/* Mobile Menu Styling */
+.mobile-menu {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border-radius: 12px;
+    padding: 20px 15px !important;
+    max-height: 75vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+    width: 100% !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Mobile Menu Nav */
+.mobile-menu-nav {
+    flex-direction: column;
+    margin-top: 0 !important;
+    padding: 0;
+}
+
+/* Mobile Menu Nav Links */
+.mobile-menu .nav-link {
+    color: rgba(255, 255, 255, 0.95) !important;
+    padding: 14px 18px !important;
+    margin: 4px 0 !important;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    display: flex !important;
+    align-items: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    width: 100%;
+}
+
+.mobile-menu .nav-link:hover,
+.mobile-menu .nav-link.active {
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: white !important;
+    transform: translateX(8px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-menu .nav-link i {
+    width: 24px;
+    margin-right: 12px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Mobile Menu Section */
+.mobile-menu .menu-section {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.mobile-menu .menu-section-title {
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 12px 18px 8px 18px;
+    margin: 15px 0 8px 0;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    width: 100%;
+    pointer-events: none;
+    user-select: none;
+}
+
+.mobile-menu hr {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    margin: 15px 0 !important;
+    opacity: 1 !important;
+    width: 100%;
+}
+
+/* Ensure mobile menu is visible when collapsed is shown */
+#mobileSidebar.show {
+    display: block !important;
+    visibility: visible !important;
+}
+
+#mobileSidebar.collapsing {
+    display: block !important;
+    visibility: visible !important;
+    height: auto !important;
+}
+
+/* Fix Bootstrap collapse display issue on mobile */
+@media (max-width: 767.98px) {
+    /* Ensure collapse works correctly */
+    #mobileSidebar.collapse:not(.show) {
+        display: none;
+    }
+    
+    #mobileSidebar.collapse.show {
+        display: block !important;
+    }
+    
+    /* Ensure mobile menu and content are visible when shown */
+    #mobileSidebar.show .mobile-menu,
+    #mobileSidebar.collapsing .mobile-menu {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    #mobileSidebar.show .mobile-menu .nav,
+    #mobileSidebar.collapsing .mobile-menu .nav {
+        display: flex !important;
+        flex-direction: column !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    #mobileSidebar.show .mobile-menu .nav-link,
+    #mobileSidebar.collapsing .mobile-menu .nav-link {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        color: rgba(255, 255, 255, 0.95) !important;
+    }
+}
+
+/* Desktop Sidebar Nav Links */
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    padding: 12px 20px;
+    margin: 5px 10px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    transform: translateX(5px);
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    margin-right: 10px;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.stat-card .stat-icon {
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+.navbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 0 0 15px 15px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.menu-section {
+    margin-top: 10px;
+}
+
+.menu-section-title {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 12px 20px 8px 20px;
+    margin: 15px 0 8px 0;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+    user-select: none;
+}
+
+.school-logo {
+    max-width: 60px;
+    max-height: 60px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.school-logo-sidebar {
+    max-width: 80px;
+    max-height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.logo-preview {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+    border: 2px dashed #dee2e6;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+/* Accordion Menu in Sidebar (Kurikulum) - High z-index untuk berada di depan */
+.sidebar .accordion-menu-item {
+    position: relative;
+    z-index: 9999;
+    isolation: isolate;
+}
+
+.sidebar .accordion-toggle {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none !important;
+    padding: 12px 20px;
+    margin: 5px 10px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.8) !important;
+    position: relative;
+    z-index: 1001;
+    pointer-events: auto;
+}
+
+.sidebar .accordion-toggle:hover,
+.sidebar .accordion-toggle:focus {
+    text-decoration: none !important;
+    background: rgba(255, 255, 255, 0.2);
+    color: white !important;
+    transform: translateX(5px);
+    outline: none;
+    box-shadow: none;
+}
+
+.sidebar .accordion-toggle.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white !important;
+}
+
+.sidebar .accordion-arrow {
+    transition: transform 0.3s ease;
+    font-size: 0.8rem;
+    margin-left: auto;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.sidebar .accordion-toggle[aria-expanded="true"] .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.sidebar .accordion-submenu {
+    margin-left: 20px;
+    margin-top: 5px;
+    padding-left: 0;
+    overflow: visible;
+    position: relative;
+    z-index: 1002;
+    pointer-events: auto;
+}
+
+/* Ensure collapse works properly in sidebar */
+.sidebar .accordion-submenu.collapse:not(.show) {
+    display: none !important;
+}
+
+.sidebar .accordion-submenu.collapse.show {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 1002 !important;
+    position: relative;
+}
+
+.sidebar .accordion-submenu.collapsing {
+    position: relative;
+    overflow: hidden;
+    transition: height 0.35s ease;
+    display: block !important;
+    visibility: visible !important;
+    z-index: 1002;
+}
+
+.sidebar .submenu-link {
+    padding: 10px 20px 10px 45px !important;
+    font-size: 0.9rem;
+    margin: 2px 10px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.85) !important;
+    display: block;
+    text-decoration: none !important;
+    position: relative;
+    z-index: 1003;
+    pointer-events: auto;
+}
+
+.sidebar .submenu-link:hover,
+.sidebar .submenu-link:focus,
+.sidebar .submenu-link.active {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    transform: translateX(5px);
+    text-decoration: none !important;
+    z-index: 1003;
+}
+
+.sidebar .submenu-link i {
+    width: 18px;
+    margin-right: 10px;
+    pointer-events: none;
+}
+
+/* Mobile Menu Accordion */
+.mobile-menu .accordion-menu-item {
+    position: relative;
+    width: 100%;
+}
+
+.mobile-menu .accordion-toggle {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-decoration: none !important;
+    padding: 14px 18px;
+    margin: 4px 0;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.95) !important;
+    background: none;
+    border: none;
+    text-align: left;
+}
+
+.mobile-menu .accordion-toggle:hover,
+.mobile-menu .accordion-toggle:focus {
+    text-decoration: none !important;
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: white !important;
+    transform: translateX(8px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    outline: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-menu .accordion-toggle.active {
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: white !important;
+}
+
+.mobile-menu .accordion-arrow {
+    transition: transform 0.3s ease;
+    font-size: 0.8rem;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.mobile-menu .accordion-toggle[aria-expanded="true"] .accordion-arrow {
+    transform: rotate(180deg);
+}
+
+.mobile-menu .accordion-submenu {
+    margin-left: 15px;
+    margin-top: 5px;
+    padding-left: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 5px 0;
+    overflow: hidden;
+}
+
+.mobile-menu .accordion-submenu.collapsing {
+    transition: height 0.35s ease;
+}
+
+.mobile-menu .submenu-link {
+    padding: 12px 18px 12px 50px !important;
+    font-size: 0.9rem;
+    margin: 2px 10px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.95) !important;
+    display: block;
+    width: calc(100% - 20px);
+    text-decoration: none !important;
+}
+
+.mobile-menu .submenu-link:hover,
+.mobile-menu .submenu-link:focus,
+.mobile-menu .submenu-link.active {
+    background: rgba(255, 255, 255, 0.25) !important;
+    color: white !important;
+    transform: translateX(8px);
+    text-decoration: none !important;
+}
+
+.mobile-menu .submenu-link i {
+    width: 20px;
+    margin-right: 10px;
+}
+
+/* Ensure accordion works on touch devices */
+@media (max-width: 767.98px) {
+    .mobile-menu .accordion-toggle {
+        -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+    }
+    
+    .mobile-menu .accordion-submenu {
+        margin-left: 10px;
+    }
+    
+    /* Prevent accordion from closing when clicking inside */
+    .mobile-menu .accordion-submenu {
+        pointer-events: auto;
+    }
+}
+
